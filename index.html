@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Organism Sandbox</title>
+    <meta name="description" content="Sandbox game to build fictional organism systems with organs, connectors, and chemicals." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">Organism Sandbox</div>
+      <div class="toolbar">
+        <button id="btn-back" class="tool" title="Back" style="display:none">⟵ Back</button>
+        <div id="breadcrumb" class="muted" style="min-width:120px"></div>
+        <input id="body-name" class="body-name" placeholder="Body name" />
+  <button id="btn-select" class="tool active" title="Select (V)">Select</button>
+  <button id="btn-grab" class="tool" title="Grab/Pan (G)">Grab</button>
+  <button id="btn-erase" class="tool" title="Erase (E)">Erase</button>
+        <button id="btn-add-organ" class="tool" title="Add Organ (O)">Add Organ</button>
+  <button id="btn-add-connector" class="tool" title="Add Connector (C)">Add Connector</button>
+  <button id="btn-add-wall" class="tool" title="Add Wall (W)">Add Wall</button>
+        <select id="connector-type" title="Connector Type">
+          <option value="canal">Canal</option>
+          <option value="flap">Flap</option>
+          <option value="flap-branch">Flap + Branch</option>
+          <option value="membrane">Membrane</option>
+          <option value="double-tube">Double-Tube</option>
+        </select>
+        <button id="btn-add-chemical" class="tool" title="Inject Chemical (I)">Inject Chemical</button>
+        <span class="sep"></span>
+  <button id="btn-spawn-organism" class="tool" title="Spawn a random organism">Spawn Random</button>
+  <button id="btn-swarm" class="tool" title="Toggle nutrient swarm">Swarm: Off</button>
+  <button id="btn-movement" class="tool" title="Toggle organism movement">Movement: On</button>
+  <span class="sep"></span>
+        <button id="btn-play" class="tool" title="Play/Pause (Space)">Play</button>
+        <button id="btn-step" class="tool" title="Step (.)">Step</button>
+  <button id="btn-undo" class="tool" title="Undo (Ctrl/Cmd+Z)">Undo</button>
+  <button id="btn-redo" class="tool" title="Redo (Ctrl+Y / Shift+Cmd+Z)">Redo</button>
+        <span class="sep"></span>
+        <button id="btn-export" class="tool" title="Export JSON">Export</button>
+        <button id="btn-import" class="tool" title="Import JSON">Import</button>
+        <input id="file-import" type="file" accept="application/json" hidden />
+      </div>
+    </header>
+
+    <main class="layout">
+  <div id="title-screen" style="position:fixed;inset:0;display:block;z-index:1000;overflow:auto;"></div>
+      <aside class="sidebar left" id="palette">
+        <h3>Organs</h3>
+        <div id="organ-list" class="list"></div>
+        <h3>Chemicals</h3>
+        <div id="chemical-list" class="list"></div>
+        <button id="btn-new-chemical" class="secondary">New Chemical</button>
+      </aside>
+
+      <section class="canvas-wrap">
+        <canvas id="canvas" width="1600" height="1000"></canvas>
+        <div id="hud" class="hud"></div>
+      </section>
+
+      <aside class="sidebar right" id="inspector">
+        <h3>Inspector</h3>
+        <div id="inspector-content" class="inspector-content">
+          <p>Select an organ or connector to edit its properties.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="bottombar">
+      <div id="status">Ready</div>
+      <div class="right">
+        <label>Speed
+          <input id="speed" type="range" min="0.1" max="4" step="0.1" value="1" />
+        </label>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
